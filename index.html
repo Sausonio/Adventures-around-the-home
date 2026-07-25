@@ -14,6 +14,7 @@
   <link rel="icon" type="image/png" href="assets/app-icon.png">
   <link rel="apple-touch-icon" href="assets/app-icon.png">
   <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/workflow.css">
   <script src="assets/site.js" defer></script>
 </head>
 <body>
@@ -25,10 +26,34 @@
 </div></header>
 <main id="main">
   <section class="hero"><div class="container hero-grid">
-    <div class="hero-copy"><p class="eyebrow">AI-assisted creator workflow</p><h1>Adventures Around the Home</h1><p class="lead">Adventures Around the Home is an AI-assisted web application that helps creators prepare short-form wildlife, nature, aquarium, backyard, educational, and similar videos for TikTok.</p><div class="actions"><a class="button" href="features.html">Explore the features</a><a class="button secondary" href="faq.html">Read the FAQ</a></div></div>
+    <div class="hero-copy"><p class="eyebrow">AI-assisted creator workflow</p><h1>Adventures Around the Home</h1><p class="lead">Adventures Around the Home is an AI-assisted web application that helps creators prepare short-form wildlife, nature, aquarium, backyard, educational, and similar videos for TikTok.</p><div class="actions"><a class="button" href="#tiktok-draft">Upload a TikTok draft</a><a class="button secondary" href="features.html">Explore the features</a></div></div>
     <div class="hero-icon-wrap"><img class="hero-icon" src="assets/app-icon.png" alt="Adventures Around the Home app icon"><div class="hero-note">Creator approved. Uploaded as a draft. Published by you in TikTok.</div></div>
   </div></section>
-  <section class="section"><div class="container"><div class="section-head"><p class="eyebrow">A clear path from media to draft</p><h2>One thoughtful workflow, with the creator in control</h2><p class="lead">Organize source media, shape the story, review every detail, and choose when a completed video is ready to move to TikTok.</p></div><div class="grid-4">
+
+  <section class="section" id="tiktok-draft"><div class="container workflow-shell">
+    <div class="section-head"><p class="eyebrow">TikTok draft delivery</p><h2>Review here. Finish in TikTok.</h2><p class="lead">Connect your TikTok account, choose a creator-approved video, and send it to your TikTok inbox as a draft. Nothing is published automatically.</p></div>
+    <div class="workflow-card" data-tiktok-workflow>
+      <div class="workflow-step">
+        <div><span class="number">1</span><h3>Connect your account</h3><p id="account-summary" class="muted">TikTok authorization is required before upload.</p></div>
+        <div id="profile" class="profile" hidden><img id="profile-avatar" alt=""><span id="profile-name"></span></div>
+        <div class="actions workflow-actions"><button class="button" id="connect-tiktok" type="button">Continue with TikTok</button><button class="button secondary" id="disconnect-tiktok" type="button" hidden>Disconnect</button></div>
+      </div>
+      <div class="workflow-step">
+        <div><span class="number">2</span><h3>Choose and approve a video</h3><p class="muted">MP4, MOV, or WebM. Use only media you own or have permission to upload.</p></div>
+        <label class="file-picker" for="video-file"><span>Select video</span><input id="video-file" type="file" accept="video/mp4,video/quicktime,video/webm" disabled></label>
+        <div id="file-summary" class="file-summary" hidden></div>
+        <label class="approval"><input id="upload-approval" type="checkbox" disabled><span>I reviewed this video, have the rights to use it, and approve sending it to my TikTok inbox as a draft.</span></label>
+      </div>
+      <div class="workflow-step">
+        <div><span class="number">3</span><h3>Send to TikTok</h3><p class="muted">After transfer, open TikTok and use the inbox notification to complete editing and publication.</p></div>
+        <button class="button" id="upload-video" type="button" disabled>Upload as draft</button>
+        <div class="progress-wrap" id="progress-wrap" hidden><progress id="upload-progress" max="100" value="0"></progress><span id="progress-label">Preparing upload…</span></div>
+        <p id="upload-status" class="status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="section tint"><div class="container"><div class="section-head"><p class="eyebrow">A clear path from media to draft</p><h2>One thoughtful workflow, with the creator in control</h2><p class="lead">Organize source media, shape the story, review every detail, and choose when a completed video is ready to move to TikTok.</p></div><div class="grid-4">
     <article class="card"><span class="number">1</span><h3>Organize</h3><p>Bring creator-owned clips, images, and audio into a focused short-form workflow.</p></article>
     <article class="card"><span class="number">2</span><h3>Prepare</h3><p>Use editing assistance and prepare captions or narration for the story.</p></article>
     <article class="card"><span class="number">3</span><h3>Review</h3><p>Check the video, words, and publishing details before approving an upload.</p></article>
@@ -46,4 +71,5 @@
   <section class="section dark"><div class="container"><div class="section-head"><p class="eyebrow">Useful resources</p><h2>Questions before you begin?</h2><p class="lead">Learn how draft upload works, get troubleshooting guidance, or review the policies that govern use of the product.</p></div><div class="actions"><a class="button" href="faq.html">Read common questions</a><a class="button" href="support.html">Visit support</a><a class="button" href="privacy.html">Privacy Policy</a><a class="button" href="terms.html">Terms of Service</a></div></div></section>
 </main>
 <footer class="site-footer"><div class="container"><div class="footer-grid"><div><p class="footer-brand">Adventures Around the Home</p><p>AI-assisted tools for creator-reviewed short-form video workflows.</p></div><nav class="footer-links" aria-label="Footer"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="support.html">Support</a></nav></div><p class="copyright">© 2026 Adventures Around the Home. All rights reserved.</p></div></footer>
-</body></html>
+</body>
+</html>
